@@ -6,7 +6,7 @@ A short list of traps that look correct but silently do nothing (or surprise you
 
 ## 1. Preference modifiers outside the content closure
 
-`.dialogStyle` and `.peekInteractiveDismissDisabled` work via preference keys that are read from the **content** of the dialog. Applied on the view that *has* `.peekDialog`, they never reach that content.
+`.dialogStyle`, `.peekInteractiveDismissDisabled`, and `.peekPlacementInset` work via preference keys that are read from the **content** of the dialog. Applied on the view that *has* `.peekDialog`, they never reach that content.
 
 ### Wrong
 
@@ -17,6 +17,7 @@ Button("Show") { show = true }
     }
     .dialogStyle(.glassRegular)                    // ❌ ignored
     .peekInteractiveDismissDisabled()              // ❌ ignored
+    .peekPlacementInset(24)                        // ❌ ignored
 ```
 
 ### Right
@@ -28,6 +29,7 @@ Button("Show") { show = true }
             .padding()
             .dialogStyle(.glassRegular)            // ✅
             .peekInteractiveDismissDisabled()      // ✅
+            .peekPlacementInset(24)                // ✅
     }
 ```
 

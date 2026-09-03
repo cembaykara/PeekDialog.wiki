@@ -53,7 +53,7 @@ struct ContentView: View {
 
 That's it. Bind state → describe content → PeekDialog handles the rest.
 
-> **Gotcha:** `.dialogStyle` and `.peekInteractiveDismissDisabled` must go **inside** the content closure. Putting them on the view that has `.peekDialog` does nothing. See [[Common Mistakes]].
+> **Gotcha:** `.dialogStyle`, `.peekInteractiveDismissDisabled`, and `.peekPlacementInset` must go **inside** the content closure. Putting them on the view that has `.peekDialog` does nothing. See [[Common Mistakes]].
 
 ---
 
@@ -63,7 +63,7 @@ That's it. Bind state → describe content → PeekDialog handles the rest.
 |-------|----------------|
 | [[Installation]] | SPM / Xcode setup |
 | [[Getting Started]] | Boolean & optional bindings, dismissal, `onDismiss` |
-| [[Duration and Placement]] | Delay presets and top / center / bottom placement |
+| [[Duration and Placement]] | Delay presets, top / center / bottom placement, and `.peekPlacementInset` |
 | [[Swipe to Dismiss]] | Enabling / disabling drag-to-dismiss |
 | [[Stacking]] | Queued notifications with `peekDialog(items:)` *(iOS)* |
 | [[Styling]] | Built-in styles and `.plain` |

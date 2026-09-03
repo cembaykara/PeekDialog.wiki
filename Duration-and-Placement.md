@@ -35,3 +35,25 @@ For the single-dialog `isPresented:` and `with:` modifiers the default is `.pers
     /* ... */
 }
 ```
+
+The host already applies a small fixed edge padding (`8` pt) for `.top` / `.bottom`.
+
+## Placement inset
+
+Use `.peekPlacementInset(_:)` on the content **inside** the closure to add extra distance from the placement edge, on top of that fixed padding.
+
+- `.top` / `.center` — moves the dialog down
+- `.bottom` — moves the dialog up
+
+It is applied as a visual offset (not layout padding), so it does not change the dialog’s layout size.
+
+```swift
+.peekDialog(isPresented: $showDialog, dismissDelay: .short, placement: .bottom) {
+    Text("Copied to clipboard")
+        .padding()
+        .dialogStyle(.plain)
+        .peekPlacementInset(24)
+}
+```
+
+Like `.dialogStyle` and `.peekInteractiveDismissDisabled`, this must sit **inside** the content closure — [[Common Mistakes]].
